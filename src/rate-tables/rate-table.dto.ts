@@ -3,7 +3,6 @@ import { Type } from 'class-transformer';
 import {
   ArrayMinSize,
   IsArray,
-  IsDivisibleBy,
   IsIn,
   IsInt,
   IsISO8601,
@@ -16,6 +15,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Grade, GRADES, PAY_TYPES, PayType, Role, ROLES } from '../common/domain';
+import { IsHalfStep } from '../common/validators';
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -58,7 +58,7 @@ export class RateItemDto {
     description: '구간 경계 차시 (0.5 단위). 기본 2',
   })
   @IsOptional()
-  @IsDivisibleBy(0.5)
+  @IsHalfStep()
   @Min(0.5)
   @Max(24)
   tierLimit?: number | null;

@@ -1,15 +1,5 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
-import {
-  IsDivisibleBy,
-  IsIn,
-  IsInt,
-  IsISO8601,
-  IsOptional,
-  Matches,
-  Max,
-  Min,
-  ValidateIf,
-} from 'class-validator';
+import { IsIn, IsInt, IsISO8601, IsOptional, Matches, Max, Min, ValidateIf } from 'class-validator';
 import {
   LECTURE_STATUSES,
   LectureStatus,
@@ -20,6 +10,7 @@ import {
   TAX_TYPES,
   TaxType,
 } from '../common/domain';
+import { IsHalfStep } from '../common/validators';
 
 export class CreateLectureDto {
   @ApiPropertyOptional({ example: 1, nullable: true, description: '미배정이면 null 또는 생략' })
@@ -43,7 +34,7 @@ export class CreateLectureDto {
   role!: Role;
 
   @ApiProperty({ example: 2.5, description: '차시 (0.5 단위, 0.5 ~ 24)' })
-  @IsDivisibleBy(0.5)
+  @IsHalfStep()
   @Min(0.5)
   @Max(24)
   sessions!: number;
