@@ -120,7 +120,7 @@ e2e 는 마이그레이션을 실행한 뒤 모든 테이블을 TRUNCATE 하므�
 | 단가표 버전제 | `effective_from` 이 버전 키(UNIQUE). 개편은 새 버전 추가로만 하고 수정·삭제 엔드포인트가 없다 | ADR 0002 |
 | 잠금을 트랜잭션 안에서 | 강의 쓰기와 월 잠금이 같은 달의 advisory lock(`pg_advisory_xact_lock`)을 잡은 뒤 잠금 여부를 검사한다. 행이 없는 달도 직렬화되며 트랜잭션 종료 시 자동 해제 | [ADR 0003](docs/adr/0003-settlement-lock-concurrency.md) |
 | 감사 로그를 같은 트랜잭션에 | `audit_logs` (entity, entity_id, action, before, after, actor)를 본 데이터 변경과 같은 `EntityManager` 로 저장해 함께 커밋되거나 함께 롤백된다 | `src/audit/audit.service.ts` |
-| 오류 봉투 | 모든 예외를 전역 필터에서 `{ code, message, details? }` 로 변환한다. 도메인 예외는 코드를 직접 들고 있고, 검증 실패는 `VALIDATION_ERROR` + 메시지 배열 | `src/common/http-exception.filter.ts` |
+| 오류 봉투 | 모든 예외를 전역 필터에서 `{ code, message, details? }` 로 변환한다. 도메인 예외는 오류 코드를 직접 갖고, 검증 실패는 `VALIDATION_ERROR` + 메시지 배열 | `src/common/http-exception.filter.ts` |
 | 마이그레이션 | `synchronize` 대신 TypeORM 마이그레이션. 엔티티와 스키마의 일치는 `migration:generate` 가 변경 없음을 보고하는 것으로 확인 | `src/database/migrations` |
 
 ## 프로젝트 구조
